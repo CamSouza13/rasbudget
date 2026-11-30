@@ -56,11 +56,34 @@ TAN follows the source convention of 1.2 g TAN per g nitrogen. Oxygen, alkalinit
 
 `tests/test_worked_examples.py` reproduces the worked examples in the two source articles: 60 kg/day feed, 2.3 kg TAN/day, 1.84 kg/day to the biofilter, 2,453,333 L/day of flow, 25.6 m3 of trickling filter media, 6.57 m3 of moving-bed media, and a 9.4 m3 reactor. The articles round intermediate values, so end-to-end comparisons use a 0.5 percent tolerance.
 
+## Further modules
+
+| Module | What it computes | Basis |
+|---|---|---|
+| `rasbudget.gas` | Oxygen demand split by fish, nitrifiers, and heterotrophs; carbon dioxide production; flows that meet oxygen demand and hold a carbon dioxide limit | Ebeling and Timmons (2012); mass balance |
+| `rasbudget.solids` | Suspended solids production, filter flow for a tank limit, sludge mass and nutrient content | Ebeling and Timmons (2012); mass balance |
+| `rasbudget.feed` | Feed conversion ratio, specific growth rate, per-interval tracking, nutrient retention | Standard definitions |
+| `rasbudget.aquaponics` | Plant area that balances fish nitrogen release, uptake fraction, and nitrogen surplus | Mass balance |
+
+```python
+rb.oxygen_demand(60).total                       # kg O2/day
+rb.co2_production(rb.oxygen_demand(60).total)    # kg CO2/day
+rb.tss_production(60)                            # kg dry solids/day
+rb.aquaponics_balance(feed_kg_day=2, protein_fraction=0.40, n_waste_fraction=0.50,
+                      plant_biomass_g_m2_day=8, plant_n_fraction=0.04).area_for_balance_m2
+```
+
+Sourced defaults: 0.25, 0.12, and 0.13 kg of oxygen per kg of feed for fish, nitrifiers, and heterotrophs; 1.375 g of carbon dioxide per g of oxygen; 0.25 kg of suspended solids per kg of feed (range 0.20 to 0.40). The source warns that heterotrophic oxygen demand rises when solids removal is poor.
+
+Fish nitrogen and phosphorus content, plant nitrogen content, sludge composition, capture efficiencies, and stripping efficiencies have no defaults. They must come from analysis or measurement.
+
 ## Not included
 
-Oxygen demand of fish respiration, carbon dioxide stripping, solids production, heterotrophic bacterial oxygen demand, temperature or pH effects on nitrification, and denitrification.
+Temperature or pH effects on nitrification, denitrification, un-ionized ammonia, gas transfer equipment design, and dynamic behaviour.
 
 ## References
+
+- Ebeling, J. M., and M. B. Timmons. 2012. Recirculating Aquaculture Systems. Chapter 11 in Aquaculture Production Systems. doi:10.1002/9781118250105.ch11
 
 - Losordo, T. M., and D. P. DeLong. 2015. Flow rate estimation for RAS. Global Seafood Alliance Advocate. https://www.globalseafood.org/advocate/flow-rate-estimation-for-ras/
 - Losordo, T. M., and D. P. DeLong. Estimating biofilter size for RAS systems. Global Seafood Alliance Advocate. https://www.globalseafood.org/advocate/estimating-biofilter-size-for-ras-systems/
