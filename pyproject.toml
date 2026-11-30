@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rasbudget"
+version = "0.1.0"
+description = "Steady-state nitrogen budget and biofilter sizing for recirculating aquaculture systems"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Cameron Souza" }]
+keywords = ["aquaculture", "RAS", "biofilter", "nitrification", "mass balance"]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+rasbudget = "rasbudget.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rasbudget"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

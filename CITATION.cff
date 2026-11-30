@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "rasbudget: nitrogen budget and biofilter sizing for recirculating aquaculture systems"
+abstract: "Steady-state TAN budget, biofilter flow and media sizing, and stoichiometric oxygen and alkalinity demand."
+type: software
+version: 0.1.0
+date-released: 2026-11-29
+license: MIT
+authors:
+  - family-names: Souza
+    given-names: Cameron
+    orcid: "https://orcid.org/0009-0006-0296-3697"
+    affiliation: "Oregon State University"
